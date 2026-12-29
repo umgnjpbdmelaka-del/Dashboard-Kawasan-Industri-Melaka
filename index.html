@@ -132,6 +132,7 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .bufc #buf-sum{display:none;font-weight:500;color:var(--mut);font-size:12px}
 .bufc.min #buf-sum{display:inline}
 #map.picking .leaflet-interactive{cursor:crosshair}
+.home-ctl a{display:grid!important;place-items:center}
 .bufc .bh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bufc .bh b{font-size:13.5px}
 .bufc .bh button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:2px 4px;border-radius:6px}
@@ -675,6 +676,16 @@ const popL = (a) => `<div class="pp"><h3><i style="border:1.5px solid #888"></i>
 function initMap() {
   map = L.map('map', {preferCanvas: true, zoomControl: false, zoomSnap: .25, attributionControl: true, minZoom: 9, maxZoom: 20});
   L.control.zoom({position: 'topright'}).addTo(map);
+  // butang Home: kembali ke paparan keseluruhan Negeri Melaka (tapisan tidak diubah)
+  const Home = L.Control.extend({options: {position: 'topright'}, onAdd() {
+    const box = L.DomUtil.create('div', 'leaflet-bar leaflet-control home-ctl'), a = L.DomUtil.create('a', '', box);
+    a.href = '#'; a.role = 'button'; a.title = 'Paparan keseluruhan Negeri Melaka'; a.setAttribute('aria-label', a.title);
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>';
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.on(a, 'click', (e) => { L.DomEvent.preventDefault(e); homeView(); });
+    return box;
+  }});
+  new Home().addTo(map);
   rend = L.canvas({padding: .3, tolerance: 2});
   base.sat = L.tileLayer(esriUrl('World_Imagery'), {maxNativeZoom: 19, maxZoom: 20, attribution: 'Powered by Esri | Esri, Maxar, Earthstar Geographics, and the GIS User Community'});
   base.lbl = L.tileLayer(esriUrl('Reference/World_Boundaries_and_Places'), {maxNativeZoom: 19, maxZoom: 20, pane: 'overlayPane'});
@@ -690,7 +701,7 @@ function initMap() {
   llB = B.map((f) => dec(f.g)); llI = I.map((f) => dec(f.g));
   layB = B.map((f, i) => L.polygon(llB[i], Object.assign({renderer: rend}, sB(f))).bindPopup(() => popB(f)).on('click', () => { bufPick(f); zpPick(f); }));
   layI = I.map((f, i) => L.polygon(llI[i], Object.assign({renderer: rend}, sI(f))).bindPopup(() => popI(f)).on('click', () => bufPick(f)));
-  ['cmpB', 'cmpI'].forEach((p) => { map.createPane(p); map.getPane(p).style.zIndex = 420; });
+  ['cmpB', 'cmpI'].forEach((p) => { map.createPane(p); map.getPane(p).style.zIndex = 420; map.getPane(p).style.pointerEvents = 'none'; });
   map.on('move zoom zoomend resize viewreset', cmpClip);
   layT = DATA.T.map((a) => L.polygon(dec(a[0]), Object.assign({renderer: rend}, sT(a))).bindPopup(() => popT(a)));
   gT = L.layerGroup(layT);
@@ -747,6 +758,8 @@ function cmpSet(on) {
   $('cmp-btn').setAttribute('aria-label', $('cmp-btn').title);
   ['ly-I', 'ly-B'].forEach((id) => { $(id).disabled = on; });
   map.getPane('cmpI').style.clipPath = map.getPane('cmpB').style.clipPath = '';
+  // kanvas slider kekal dalam DOM selepas ditutup; jangan biar ia menyekat klik/kursor pada peta di bawahnya
+  ['cmpI', 'cmpB'].forEach((k) => { map.getPane(k).style.pointerEvents = on ? '' : 'none'; });
   lotsOn = null; stack(); restyle(); cmpClip();
 }
 function cmpDrag() {
@@ -1080,6 +1093,14 @@ function setBase(v) {
   } else { $('bmsg').hidden = true; }
   if (v === 'satl') base.lbl.addTo(map);
   if (v === 'osm') base.osm.addTo(map);
+}
+function homeView() {
+  let b = null;
+  // takat semua kawasan industri semasa & potensi di seluruh negeri (sama dengan paparan awal)
+  [layI, layB].forEach((Ls) => Ls.forEach((l) => { const lb = l.getBounds(); b = b ? b.extend(lb) : L.latLngBounds(lb.getSouthWest(), lb.getNorthEast()); }));
+  if (!b) return;
+  map.closePopup();
+  map.fitBounds(b, {padding: [30, 30], maxZoom: 16});
 }
 function fit(anim) {
   let b = null;
