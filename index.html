@@ -83,13 +83,13 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .lyt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;color:var(--ink);padding:1px 0 4px;margin-bottom:1px;border-bottom:1px solid var(--line)}
 .lyt b{flex:1;font-weight:600;letter-spacing:.02em}
 .lyt .lic{width:15px;height:15px;color:#a78bfa;flex:none}
-.lyt .chev{width:10px;height:6px;color:var(--mut);transition:transform .2s}
+.lyt .chev{width:10px;height:6px;color:var(--mut);transition:transform .2s;transform:rotate(180deg)}
 .lyt:hover .chev{color:var(--ink)}
 .lyt:focus-visible{outline:2px solid #7cc8ff;outline-offset:2px;border-radius:4px}
 .lyr.min{padding-bottom:5px}
 .lyr.min .lyt{border-bottom:0;padding-bottom:0}
 .lyr.min .lyb{display:none}
-.lyr.min .lyt .chev{transform:rotate(180deg)}
+.lyr.min .lyt .chev{transform:none}
 .bufc{position:absolute;z-index:510;right:10px;top:96px;width:282px;max-width:calc(100% - 20px);max-height:calc(100% - 106px);overflow:auto;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);font-size:12.5px;display:flex;flex-direction:column;gap:7px}
 .bufc[hidden]{display:none}
 .bsel{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;background:var(--track);font-size:12px}
@@ -903,7 +903,7 @@ function lyrInit() {
   ['mousedown', 'touchstart', 'dblclick', 'wheel', 'pointerdown'].forEach((ev) => box.addEventListener(ev, (e) => e.stopPropagation()));
   const set = (min) => { box.classList.toggle('min', min); t.setAttribute('aria-expanded', String(!min)); t.title = min ? 'Buka petunjuk lapisan' : 'Kecilkan petunjuk lapisan'; };
   t.addEventListener('click', (e) => { e.stopPropagation(); set(!box.classList.contains('min')); });
-  if (window.matchMedia('(max-width:760px)').matches || $('map').clientHeight < 500) set(true); // skrin kecil / peta rendah: mula dalam keadaan kecil
+  set(true); // mula dalam keadaan tertutup; anak panah ke atas = buka, ke bawah = tutup
 }
 function bufInit() {
   $('buf-btn').addEventListener('click', () => bufSet(!buf.on));
