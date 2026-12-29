@@ -224,10 +224,6 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tsum{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .tsum b{color:var(--ink);font-weight:600}
-.tleg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--mut)}
-.tleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.tleg i{width:9px;height:9px;border-radius:2px}
-.tleg:empty{display:none}
 #trend .tip{white-space:pre-line}
 .tsum .up{color:#22c55e}.tsum .dn2{color:#f43f5e}
 svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
@@ -449,13 +445,9 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
     <section class="p trend">
       <div class="ph">
         <h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg></span>Trend Pertambahan Kawasan Industri</h2>
-        <div class="seg" role="group" aria-label="Jenis trend">
-          <button type="button" data-tu="thn" aria-pressed="true">Pertambahan</button>
-          <button type="button" data-tu="kum" aria-pressed="false">Keluasan</button>
-        </div>
+        <span class="note">Keluasan (ha) setiap tahun</span>
       </div>
       <div class="fig" id="trend" role="img" aria-label="Graf trend keluasan industri semasa 2021 hingga 2026"></div>
-      <div class="tleg" id="tleg"></div>
       <div class="tsum" id="tsum"></div>
     </section>
   </main>
@@ -626,43 +618,40 @@ function trend() {
   const gs = st.g2 && TRD.g.includes(st.g2) ? [st.g2] : TRD.g, gi = gs.map((g) => TRD.g.indexOf(g));
   const ys = TRD.y, tot = TRD.v.map((r) => gi.reduce((a, j) => a + r[j], 0));
   const inc = tot.map((v, i) => (i ? v - tot[i - 1] : null));
-  const pm = st.tu === 'thn';
   const sgn = (v) => (Math.abs(v) < .05 ? '' : v > 0 ? '+' : '−') + fHa(Math.abs(v), 1);
-  const ii = inc.map((v, i) => [v, i]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0])[0];
-  const dAll = tot[tot.length - 1] - tot[0];
-  $('tsum').innerHTML = `<span>${ys[0]}: <b>${fHa(tot[0], 1)} ha</b> → ${ys[ys.length - 1]}: <b>${fHa(tot[tot.length - 1], 1)} ha</b></span><span>Pertambahan: <b class="${dAll >= 0 ? 'up' : 'dn2'}">${sgn(dAll)} ha</b> (${fPct(tot[0] ? dAll / tot[0] * 100 : 0)})</span><span>${ii[0] >= .05 ? `Terbesar: <b>${ys[ii[1]]}</b> (${sgn(ii[0])} ha)` : 'Tiada pertambahan tahunan'}</span>`;
-  $('tleg').innerHTML = pm ? '' : gs.map((g) => `<span><i style="background:${TCOL[g]}"></i>${esc(g)}</span>`).join('');
+  $('tsum').innerHTML = `<span>${ys[0]}: <b>${fHa(tot[0], 1)} ha</b> → ${ys[ys.length - 1]}: <b>${fHa(tot[tot.length - 1], 1)} ha</b></span>`;
   if (!W || !H) return;
-  const L = 8, R = 8, T = 22, Bm = 24, ch = H - T - Bm;
+  // paksi tidak bermula dari 0 supaya trend jelas: asas dibundarkan ke bawah (cth. 2,400 ha bagi jumlah negeri)
+  const lo = Math.min(...tot), hi = Math.max(...tot), rg = Math.max(hi - lo, hi * .02, 1);
+  const st0 = Math.pow(10, Math.floor(Math.log10(rg))), base = Math.max(0, Math.floor((lo - rg * .3) / st0) * st0);
+  const raw = (hi + rg * .12 - base) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), stp = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw), nS = Math.ceil((hi + rg * .12 - base) / stp), top = base + stp * nS;
+  const fl = (v) => fHa(v, 0);
+  const L = Math.max(30, fl(top).length * 6.4 + 6), R = 6, T = 30, Bm = 22, ch = H - T - Bm;
+  const yv = (v) => T + (1 - (v - base) / (top - base)) * ch, bw = (W - L - R) / ys.length;
   let h = '';
-  if (pm) { // pertambahan tahunan (boleh negatif)
-    const xs = ys.slice(1), vs = inc.slice(1), mx = Math.max(1e-9, ...vs.map(Math.abs)), hasNeg = vs.some((v) => v < 0);
-    const top = Math.max(0, ...vs), bot = Math.min(0, ...vs), span = (top - bot) || 1, cz = hasNeg ? ch - 14 : ch, y0 = T + top / span * cz;
-    const bw = (W - L - R) / xs.length;
-    for (let k = 0; k <= 3; k++) { const yy = T + k * ch / 3; h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`; }
-    h += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="var(--mut)" stroke-opacity=".5"/>`;
-    xs.forEach((y, i) => { const v = vs[i], bh = Math.abs(v) / span * cz, x = L + i * bw + bw * .2, w = bw * .6, yy = v >= 0 ? y0 - bh : y0;
-      h += `<rect class="bb" data-i="${i + 1}" x="${x}" y="${yy}" width="${w}" height="${Math.max(1, bh)}" rx="3" fill="${v >= 0 ? 'url(#tg)' : '#f43f5e'}" opacity="${i + 1 === ii[1] && ii[0] >= .05 ? 1 : .8}"/>`;
-      h += `<text x="${x + w / 2}" y="${v >= 0 ? yy - 5 : yy + bh + 12}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">${sgn(v)}</text>`;
-      h += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${y}</text>`; });
-  } else { // jumlah keluasan bertindan mengikut jenis
-    const mx = Math.max(1, ...tot), bw = (W - L - R) / ys.length;
-    for (let k = 0; k <= 3; k++) { const yy = T + k * ch / 3; h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`; }
-    ys.forEach((y, i) => { const x = L + i * bw + bw * .18, w = bw * .64; let yy = H - Bm;
-      gi.forEach((j, k) => { const v = TRD.v[i][j], bh = v / mx * ch; yy -= bh; h += `<rect class="bb" data-i="${i}" x="${x}" y="${yy}" width="${w}" height="${Math.max(0, bh)}" fill="${TCOL[TRD.g[j]]}"${k === gi.length - 1 ? ' rx="2"' : ''}/>`; });
-      h += `<text x="${x + w / 2}" y="${yy - 5}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">${fHa(tot[i], tot[i] >= 1000 ? 0 : 1)}</text>`;
-      h += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${y}</text>`; });
+  for (let k = 0; k <= nS; k++) { const v = base + k * stp, yy = yv(v); h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L - 5}" y="${yy + 3.5}" text-anchor="end" style="font-size:9.5px;fill:var(--mut)">${fl(v)}</text>`; }
+  if (base > 0) { const yb = yv(base); h += `<path d="M${L - 4} ${yb - 3} l4 -3 l4 3 l4 -3" fill="none" stroke="var(--mut)" stroke-width="1.2" transform="translate(0,${-6})"/>`; }
+  const pts = ys.map((y, i) => [L + i * bw + bw / 2, yv(tot[i])]);
+  ys.forEach((y, i) => { const x = L + i * bw + bw * .17, w = bw * .66, yy = pts[i][1], lab = fHa(tot[i], w >= 46 ? 1 : 0);
+    h += `<rect class="bb" data-i="${i}" x="${x}" y="${yy}" width="${w}" height="${Math.max(0, H - Bm - yy)}" rx="3" fill="url(#tg)"/>`;
+    if (H - Bm - yy > 22) h += `<text x="${x + w / 2}" y="${H - Bm - 7}" text-anchor="middle" style="font-size:${w >= 40 ? 10.5 : 9.5}px;font-weight:600;fill:#fff;pointer-events:none">${lab}</text>`;
+    h += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${y}</text>`; });
+  h += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" style="pointer-events:none"/>`;
+  pts.forEach((p) => { h += `<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="var(--panel,#0f1535)" stroke="#38bdf8" stroke-width="2" style="pointer-events:none"/>`; });
+  for (let i = 1; i < ys.length; i++) {
+    const cx = (pts[i - 1][0] + pts[i][0]) / 2, cy = Math.max(10, (pts[i - 1][1] + pts[i][1]) / 2 - 15), t = `(${sgn(inc[i])})`, tw = t.length * 6 + 10, neg = inc[i] < -.05, zr = Math.abs(inc[i]) < .05;
+    h += `<g style="pointer-events:none"><rect x="${cx - tw / 2}" y="${cy - 9.5}" width="${tw}" height="17" rx="8.5" fill="var(--bg,#0b1026)" stroke="${zr ? 'var(--muted)' : neg ? '#f43f5e' : '#22c55e'}" stroke-opacity=".7"/><text x="${cx}" y="${cy + 3}" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:${zr ? 'var(--muted)' : neg ? '#fb7185' : '#4ade80'}">${t}</text></g>`;
   }
   el.querySelector('svg')?.remove();
-  el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="tg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>${h}</svg>`);
+  el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="tg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7c3aed" stop-opacity=".6"/><stop offset="1" stop-color="#e879f9" stop-opacity=".85"/></linearGradient></defs>${h}</svg>`);
   const tip = tipFor(el);
   el.querySelectorAll('.bb').forEach((r) => {
     const i = +r.dataset.i;
-    const det = gi.map((j) => `${TRD.g[j]}: ${fHa(TRD.v[i][j], 1)} ha${i ? ' (' + sgn(TRD.v[i][j] - TRD.v[i - 1][j]) + ')' : ''}`).join('\n');
-    r.addEventListener('pointermove', (e) => tip.show(e, 'Tahun ' + ys[i], `Keluasan ${fHa(tot[i], 2)} ha${i ? ' · pertambahan ' + sgn(inc[i]) + ' ha' : ''}\n${det}`));
+    const det = gs.length > 1 ? '\n' + gi.map((j) => `${TRD.g[j]}: ${fHa(TRD.v[i][j], 1)} ha`).join('\n') : '';
+    r.addEventListener('pointermove', (e) => tip.show(e, 'Tahun ' + ys[i], `Keluasan ${fHa(tot[i], 2)} ha${i ? `\nKenaikan dari ${ys[i - 1]}: ${sgn(inc[i])} ha` : ''}${det}`));
     r.addEventListener('pointerleave', () => tip.hide());
   });
-  el.setAttribute('aria-label', (pm ? 'Pertambahan keluasan industri: ' + ys.slice(1).map((y, i) => y + ' ' + sgn(inc[i + 1]) + ' ha').join(', ') : 'Keluasan industri: ' + ys.map((y, i) => y + ' ' + fHa(tot[i], 1) + ' ha').join(', ')));
+  el.setAttribute('aria-label', 'Keluasan industri: ' + ys.map((y, i) => y + ' ' + fHa(tot[i], 1) + ' ha' + (i ? ' (' + sgn(inc[i]) + ')' : '')).join(', ') + '. Paksi bermula pada ' + fl(base) + ' ha.');
 }
 
 /* ---------- PETA ---------- */
