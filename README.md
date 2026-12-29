@@ -15,7 +15,7 @@ Peta asas Esri World Imagery memerlukan sambungan internet. Data dan analisis la
 - **Tapisan:** Daerah · Mukim · PBT.
 - **Peta:** industri semasa, kawasan potensi, Lot NDCDB (zum 15+), sempadan daerah dan mukim, serta rentis talian TNB, PMU dan PPU (dimatikan secara lalai). Petunjuk lapisan boleh dikecilkan.
 - **Klik warna Semasa / Potensi** dalam panel *Pecahan keluasan mengikut mukim* atau *Industri Semasa vs Potensi* untuk menapis peta dan analisis kepada satu kategori.
-- **Jenis Industri** (GT2 dan GT3) dan **Trend Pertambahan Kawasan Industri** (tahun data).
+- **Jenis Industri** (GT2 dan GT3) dan **Trend Pertambahan Kawasan Industri** 2021–2026 (jadual Excel peringkat negeri): pertambahan tahunan atau jumlah keluasan mengikut jenis.
 - **Slider banding:** semasa (kiri) berbanding potensi (kanan).
 - **Semakan infrastruktur sedia ada** (ikon menara): klik satu kawasan industri, pilih jarak buffer (100 m hingga 5 km), dan lihat rentis TNB, PMU serta PPU dalam buffer. Senarai boleh dimuat turun sebagai CSV.
 - **Semakan zon penampan** (ikon rumah): klik satu kawasan potensi dan pilih kategori industri. Jika ada perumahan dalam jarak minimum, pembangunan tidak digalakkan.

@@ -59,12 +59,12 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .k .s{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k .s b{color:var(--ink);font-weight:600}
 /* panel */
-.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:12px;min-height:0}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
 .p{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);min-height:0;overflow:hidden}
 .p h2{margin:0;font-size:15px;font-weight:600}
 .ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .note{font-size:12px;color:var(--mut);margin:0}
-.p.map{grid-column:1;grid-row:1/4;padding:0;overflow:hidden;position:relative}
+.p.map{grid-column:1;grid-row:1/3;padding:0;overflow:hidden;position:relative}
 .p.map .ph{position:absolute;z-index:500;top:10px;left:10px;right:10px;pointer-events:none;align-items:flex-start}
 .p.map .ph>*{pointer-events:auto}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;box-shadow:var(--shadow);font-size:13px}
@@ -175,8 +175,8 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .split .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
 .split .lab{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .split .lab b{color:var(--ink);font-weight:600}
-.p.list{grid-column:2;grid-row:1/4}
-.p.dnp{grid-column:3;grid-row:1}.p.gtp{grid-column:3;grid-row:2}.p.trend{grid-column:3;grid-row:3}
+.p.dnp{grid-column:2;grid-row:1}.p.list{grid-column:2;grid-row:2}
+.p.gtp{grid-column:3;grid-row:1}.p.trend{grid-column:3;grid-row:2}
 .dn{flex:none;height:clamp(96px,15vh,200px);display:flex;align-items:center;gap:16px}
 .dn .fig{flex:none;min-height:0}
 .dleg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -224,6 +224,13 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tsum{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .tsum b{color:var(--ink);font-weight:600}
+.tleg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--mut)}
+.tleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tleg i{width:9px;height:9px;border-radius:2px}
+.tleg:empty,.tnote:empty{display:none}
+.tnote{font-size:11px;color:var(--mut)}
+#trend .tip{white-space:pre-line}
+.tsum .up{color:#22c55e}.tsum .dn2{color:#f43f5e}
 svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .tip{position:absolute;pointer-events:none;background:var(--pop);border:1px solid var(--line);box-shadow:0 8px 24px -8px rgba(0,0,0,.3);border-radius:8px;padding:6px 10px;font-size:12px;z-index:5;white-space:nowrap}
 .tip b{display:block;font-weight:600}
@@ -276,8 +283,8 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 @media (max-width:760px){.cmp-lab{top:auto;bottom:10px}.cmp-lab.r{right:10px}}
 .load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mut);font-size:13px;background:var(--track)}
 /* skrin rendah (cth. 1366×768, 1280×720): padatkan supaya semuanya muat tanpa skrol */
-@media (min-width:1201px) and (max-height:820px){.hdr{padding:6px 16px}.hdz{margin:-6px 8px}.logo{height:40px}.logo img{height:34px}.brand h1{font-size:17px}.app{gap:8px;padding:8px 16px}.main{gap:8px}.kpis{gap:8px}.k{padding:7px 12px;border-radius:12px}.k .n{font-size:1.3rem}.p{padding:9px 14px;gap:6px;border-radius:14px}.p h2{font-size:14px}.ftr{padding:5px 16px}.lyr{padding:7px 10px;gap:3px;font-size:12px}.lyr .hint{font-size:10.5px}.gr{padding:4px 8px;row-gap:3px}.gr .ds{display:none}.sh{padding-top:4px}.li{padding:4px 8px}.seg{height:28px}.seg button{padding:0 9px;font-size:12px}.tsum{gap:2px 12px;font-size:11.5px}.gr .tr{height:6px}.ki{width:34px;height:34px;border-radius:9px}.ki svg{width:18px;height:18px}.k{gap:10px}.tsum{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}.tsum span:first-child{display:none}.dn{height:clamp(80px,11.5vh,200px);gap:12px}.dleg{gap:5px}.dl,.dl.dc{grid-template-columns:10px minmax(0,1fr) auto;align-items:center}.dl i{grid-row:auto;margin:0}.dl .lf{display:none}.dl .ls{display:inline}.dl b{font-size:12px}.dl.tot{padding-top:4px}.dnp .ph .note,.gtp .ph .note{display:none}.gr{padding:3px 8px;row-gap:2px}.gr .nm{font-size:12.5px}}
-@media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.p.map{grid-row:auto;grid-column:1/-1;min-height:62vh}.p.list{grid-column:1;grid-row:span 3}.p.dnp,.p.gtp,.p.trend{grid-column:2;grid-row:auto}.dn{min-height:170px}.dn .fig{min-height:0}.fig{min-height:220px}body{height:auto;min-height:100vh}.list .rows{max-height:560px}}
+@media (min-width:1201px) and (max-height:820px){.hdr{padding:6px 16px}.hdz{margin:-6px 8px}.logo{height:40px}.logo img{height:34px}.brand h1{font-size:17px}.app{gap:8px;padding:8px 16px}.main{gap:8px}.kpis{gap:8px}.k{padding:7px 12px;border-radius:12px}.k .n{font-size:1.3rem}.p{padding:9px 14px;gap:6px;border-radius:14px}.p h2{font-size:14px}.ftr{padding:5px 16px}.lyr{padding:7px 10px;gap:3px;font-size:12px}.lyr .hint{font-size:10.5px}.gr{padding:4px 8px;row-gap:3px}.gr .ds{display:none}.sh{padding-top:4px}.li{padding:4px 8px}.seg{height:28px}.seg button{padding:0 9px;font-size:12px}.tsum{gap:2px 12px;font-size:11.5px}.gr .tr{height:6px}.ki{width:34px;height:34px;border-radius:9px}.ki svg{width:18px;height:18px}.k{gap:10px}.dn{height:clamp(80px,11.5vh,200px);gap:12px}.dleg{gap:5px}.dl,.dl.dc{grid-template-columns:10px minmax(0,1fr) auto;align-items:center}.dl i{grid-row:auto;margin:0}.dl .lf{display:none}.dl .ls{display:inline}.dl b{font-size:12px}.dl.tot{padding-top:4px}.dnp .ph .note,.gtp .ph .note{display:none}.gr{padding:3px 8px;row-gap:2px}.gr .nm{font-size:12.5px}}
+@media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.p.map{grid-row:auto;grid-column:1/-1;min-height:62vh}.p.dnp{grid-column:1;grid-row:2}.p.gtp{grid-column:2;grid-row:2}.p.list{grid-column:1;grid-row:3}.p.trend{grid-column:2;grid-row:3}.dn{min-height:170px}.dn .fig{min-height:0}.fig{min-height:220px}body{height:auto;min-height:100vh}.list .rows{max-height:560px}}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k.big{grid-column:1/-1}.main{grid-template-columns:minmax(0,1fr)}.p.list,.p.dnp,.p.gtp,.p.trend{grid-column:1;grid-row:auto}.hctl{width:100%}}
 /* ===== Tema neon ===== */
 .hdr{background:linear-gradient(90deg,#070d2a,#101a4d 50%,#070d2a);border-top:0;border-bottom:1px solid rgba(124,140,255,.45);box-shadow:0 0 26px -6px rgba(99,102,241,.6);position:relative;z-index:1000}
@@ -431,26 +438,28 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
       <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>Industri Semasa vs Potensi</h2><span class="note">Peratus daripada jumlah keluasan</span></div>
       <div class="dn" id="dnbox"><div class="fig" id="donut" role="img" aria-label="Carta donut keluasan industri semasa berbanding kawasan potensi"></div><div class="dleg" id="dleg"></div></div>
     </section>
-    <section class="p gtp">
-      <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg></span>Jenis Industri</h2><span class="note">Klik untuk serlah di peta</span></div>
-      <div class="gt2" id="gt2"></div>
-    </section>
     <section class="p list">
       <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 10h12M4 15h9M4 20h5"/></svg></span>Pecahan keluasan mengikut mukim</h2><span class="note">Klik untuk zum ke mukim</span></div>
       <div class="lh"><span>Mukim</span><button type="button" class="cf" data-cat="I" aria-pressed="false" title="Papar industri semasa sahaja"><i style="background:var(--semasa)"></i>Semasa (ha)</button><button type="button" class="cf" data-cat="B" aria-pressed="false" title="Papar kawasan potensi sahaja"><i style="background:var(--pot-cadangan)"></i>Potensi (ha)</button></div>
       <div class="rows" id="list"></div>
       <div class="lh tot" id="ltot"></div>
     </section>
+    <section class="p gtp">
+      <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg></span>Jenis Industri</h2><span class="note">Klik untuk serlah di peta</span></div>
+      <div class="gt2" id="gt2"></div>
+    </section>
     <section class="p trend">
       <div class="ph">
         <h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg></span>Trend Pertambahan Kawasan Industri</h2>
         <div class="seg" role="group" aria-label="Jenis trend">
-          <button type="button" data-tu="thn" aria-pressed="true">Tahunan</button>
-          <button type="button" data-tu="kum" aria-pressed="false">Kumulatif</button>
+          <button type="button" data-tu="thn" aria-pressed="true">Pertambahan</button>
+          <button type="button" data-tu="kum" aria-pressed="false">Keluasan</button>
         </div>
       </div>
-      <div class="fig" id="trend" role="img" aria-label="Graf keluasan industri semasa mengikut tahun data"></div>
+      <div class="fig" id="trend" role="img" aria-label="Graf trend keluasan industri semasa 2021 hingga 2026"></div>
+      <div class="tleg" id="tleg"></div>
       <div class="tsum" id="tsum"></div>
+      <div class="tnote" id="tnote"></div>
     </section>
   </main>
 </div>
@@ -472,7 +481,7 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
     <li>Semakan zon penampan: hanya untuk kawasan potensi industri. Jarak minimum ke perumahan mengikut kategori industri yang dipilih pengguna: Berisiko Tinggi 1 km, Berat 500 m, Sederhana 250 m, Ringan 50 m, Industri Kecil Sederhana 10 m. Jika ada kawasan perumahan dalam zon penampan, pembangunan tidak digalakkan. Data perumahan: lapisan <b>perumahan</b> (guna tanah perumahan, kampung dan strata; penginapan pekerja tidak diambil kira). Lot perumahan dalam 1 km dari kawasan potensi dicantum menjadi kelompok (lot bersebelahan ≤5 m), dan jarak dikira tepi ke tepi dalam meter (Cassini GDM2000). Lapisan perumahan hanya dipapar semasa alat ini digunakan.</li>
     <li>Semakan infrastruktur sedia ada: pilih satu poligon industri semasa atau kawasan potensi; buffer dilukis di sekeliling poligon itu mengikut jarak yang dipilih (100 m hingga 5 km), dan rentis TNB, PMU serta PPU yang berada dalam buffer disenaraikan. Jarak dikira dari tepi ke tepi poligon dalam meter; poligon yang bertindih atau bersentuhan berjarak 0 m. Infrastruktur terdekat di luar buffer dan dalam popup dikira lebih awal (Cassini GDM2000).</li>
     <li>Sempadan mukim diambil terus daripada lapisan Sempadan Mukim rasmi. Sempadan daerah dijana dengan meleburkan sempadan mukim mengikut kod daerah. Nama mukim mengikut lapisan Sempadan Mukim.</li>
-    <li>Kawasan potensi diberi kepada mukim mengikut titik wakil poligon yang jatuh dalam sempadan mukim rasmi. Industri semasa mengikut kod mukim dalam lapisan industri. Tahun data industri semasa ialah tahun rekod dikemas kini (tahun_data), bukan tahun pembinaan.</li>
+    <li>Kawasan potensi diberi kepada mukim mengikut titik wakil poligon yang jatuh dalam sempadan mukim rasmi. Industri semasa mengikut kod mukim dalam lapisan industri. Trend pertambahan kawasan industri menggunakan jadual Excel keluasan industri 2021–2026 (peringkat Negeri Melaka, mengikut jenis industri); pertambahan ialah beza keluasan berbanding tahun sebelumnya. Kategori Rumah Pekerja (2021–2024) dikira sebagai Kegunaan Khusus Industri.</li>
     <li>Peta asas Esri World Imagery (percuma, tiada API key; atribusi "Powered by Esri" dipaparkan). Peta asas memerlukan sambungan internet. Peta dibina dengan Leaflet (sumber terbuka).</li>
   </ul>
 </div></div>
@@ -612,37 +621,53 @@ function list() {
   if (!list.wired) { list.wired = true; $('list').parentElement.querySelectorAll('.cf').forEach((b) => b.addEventListener('click', () => setCat(b.dataset.cat))); }
 }
 
+/* Trend: jadual Excel keluasan industri 2021–2026 (peringkat negeri, mengikut jenis GT2).
+   Pertambahan = beza keluasan berbanding tahun sebelumnya. */
+const TRD = {"y":[2021,2022,2023,2024,2025,2026],"g":["Taman Perindustrian","Bukan Taman Perindustrian","Perlombongan/Kuari","Kegunaan Khusus Industri"],"v":[[1778.2607,337.0381,406.1637,12.3799],[1865.8299,381.3716,379.2734,15.7025],[1880.5205,379.4899,379.2735,19.9866],[1947.764,383.4042,379.2735,21.4079],[1974.0601,387.4646,379.2338,21.49],[1977.4864,387.7097,379.2338,23.8904]]};
+const TCOL = {'Taman Perindustrian': '#a855f7', 'Bukan Taman Perindustrian': '#38bdf8', 'Perlombongan/Kuari': '#f59e0b', 'Kegunaan Khusus Industri': '#14b8a6'};
 function trend() {
   const el = $('trend'), W = el.clientWidth, H = el.clientHeight;
-  const iS = I.filter(inSel);
-  const ys = [...new Set(I.map((f) => f.y))].filter(Boolean).sort();
-  const per = ys.map((y) => iS.filter((f) => f.y === y).reduce((s, f) => s + f.ha, 0));
-  let c = 0; const kum = per.map((v) => (c += v));
-  const vals = st.tu === 'thn' ? per : kum;
-  const tot = kum[kum.length - 1] || 0;
-  const top = per.indexOf(Math.max(...per));
-  const recent = ys.map((y, i) => (+y >= 2021 ? per[i] : 0)).reduce((a, b) => a + b, 0);
-  $('tsum').innerHTML = `<span>Jumlah: <b>${fHa(tot)} ha</b></span><span>Terbesar: <b>${ys[top] || '–'}</b> (${fHa(per[top] || 0, 1)} ha)</span><span>2021–2026: <b>${fHa(recent, 1)} ha</b></span>`;
+  const gs = st.g2 && TRD.g.includes(st.g2) ? [st.g2] : TRD.g, gi = gs.map((g) => TRD.g.indexOf(g));
+  const ys = TRD.y, tot = TRD.v.map((r) => gi.reduce((a, j) => a + r[j], 0));
+  const inc = tot.map((v, i) => (i ? v - tot[i - 1] : null));
+  const pm = st.tu === 'thn';
+  const sgn = (v) => (Math.abs(v) < .05 ? '' : v > 0 ? '+' : '−') + fHa(Math.abs(v), 1);
+  const ii = inc.map((v, i) => [v, i]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0])[0];
+  const dAll = tot[tot.length - 1] - tot[0];
+  $('tsum').innerHTML = `<span>${ys[0]}: <b>${fHa(tot[0], 1)} ha</b> → ${ys[ys.length - 1]}: <b>${fHa(tot[tot.length - 1], 1)} ha</b></span><span>Pertambahan: <b class="${dAll >= 0 ? 'up' : 'dn2'}">${sgn(dAll)} ha</b> (${fPct(tot[0] ? dAll / tot[0] * 100 : 0)})</span><span>${ii[0] >= .05 ? `Terbesar: <b>${ys[ii[1]]}</b> (${sgn(ii[0])} ha)` : 'Tiada pertambahan tahunan'}</span>`;
+  $('tleg').innerHTML = pm ? '' : gs.map((g) => `<span><i style="background:${TCOL[g]}"></i>${esc(g)}</span>`).join('');
+  $('tnote').textContent = 'Sumber: jadual Excel keluasan industri 2021–2026, peringkat Negeri Melaka' + (st.lvl !== 'negeri' || st.mk ? ' (tidak mengikut tapisan kawasan)' : '') + (st.g2 && gs.length === 1 ? ' · ' + st.g2 : '') + '.';
   if (!W || !H) return;
-  const L = 8, R = 8, T = 22, Bm = 24, mx = Math.max(1, ...vals);
-  const bw = (W - L - R) / ys.length;
+  const L = 8, R = 8, T = 22, Bm = 24, ch = H - T - Bm;
   let h = '';
-  for (let k = 0; k <= 3; k++) { const yy = T + k * (H - T - Bm) / 3; h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`; }
-  ys.forEach((y, i) => {
-    const v = vals[i], bh = v / mx * (H - T - Bm), x = L + i * bw + bw * 0.16, w = bw * 0.68, yy = H - Bm - bh;
-    h += `<rect class="bb" data-i="${i}" x="${x}" y="${yy}" width="${w}" height="${Math.max(0, bh)}" rx="3" fill="url(#tg)" opacity="${i === top && st.tu === 'thn' ? 1 : .78}"/>`;
-    if (bw > 34 || i === vals.indexOf(mx)) h += `<text x="${x + w / 2}" y="${yy - 5}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">${fHa(v, v >= 100 ? 0 : 1)}</text>`;
-    h += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${bw < 34 ? "'" + y.slice(2) : y}</text>`;
-  });
+  if (pm) { // pertambahan tahunan (boleh negatif)
+    const xs = ys.slice(1), vs = inc.slice(1), mx = Math.max(1e-9, ...vs.map(Math.abs)), hasNeg = vs.some((v) => v < 0);
+    const top = Math.max(0, ...vs), bot = Math.min(0, ...vs), span = (top - bot) || 1, cz = hasNeg ? ch - 14 : ch, y0 = T + top / span * cz;
+    const bw = (W - L - R) / xs.length;
+    for (let k = 0; k <= 3; k++) { const yy = T + k * ch / 3; h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`; }
+    h += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="var(--mut)" stroke-opacity=".5"/>`;
+    xs.forEach((y, i) => { const v = vs[i], bh = Math.abs(v) / span * cz, x = L + i * bw + bw * .2, w = bw * .6, yy = v >= 0 ? y0 - bh : y0;
+      h += `<rect class="bb" data-i="${i + 1}" x="${x}" y="${yy}" width="${w}" height="${Math.max(1, bh)}" rx="3" fill="${v >= 0 ? 'url(#tg)' : '#f43f5e'}" opacity="${i + 1 === ii[1] && ii[0] >= .05 ? 1 : .8}"/>`;
+      h += `<text x="${x + w / 2}" y="${v >= 0 ? yy - 5 : yy + bh + 12}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">${sgn(v)}</text>`;
+      h += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${y}</text>`; });
+  } else { // jumlah keluasan bertindan mengikut jenis
+    const mx = Math.max(1, ...tot), bw = (W - L - R) / ys.length;
+    for (let k = 0; k <= 3; k++) { const yy = T + k * ch / 3; h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`; }
+    ys.forEach((y, i) => { const x = L + i * bw + bw * .18, w = bw * .64; let yy = H - Bm;
+      gi.forEach((j, k) => { const v = TRD.v[i][j], bh = v / mx * ch; yy -= bh; h += `<rect class="bb" data-i="${i}" x="${x}" y="${yy}" width="${w}" height="${Math.max(0, bh)}" fill="${TCOL[TRD.g[j]]}"${k === gi.length - 1 ? ' rx="2"' : ''}/>`; });
+      h += `<text x="${x + w / 2}" y="${yy - 5}" text-anchor="middle" style="font-size:10.5px;fill:var(--ink)">${fHa(tot[i], tot[i] >= 1000 ? 0 : 1)}</text>`;
+      h += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:10.5px;fill:var(--mut)">${y}</text>`; });
+  }
   el.querySelector('svg')?.remove();
   el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="tg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>${h}</svg>`);
   const tip = tipFor(el);
   el.querySelectorAll('.bb').forEach((r) => {
     const i = +r.dataset.i;
-    r.addEventListener('pointermove', (e) => tip.show(e, 'Tahun data ' + ys[i], fHa(per[i]) + ' ha direkod · kumulatif ' + fHa(kum[i]) + ' ha'));
+    const det = gi.map((j) => `${TRD.g[j]}: ${fHa(TRD.v[i][j], 1)} ha${i ? ' (' + sgn(TRD.v[i][j] - TRD.v[i - 1][j]) + ')' : ''}`).join('\n');
+    r.addEventListener('pointermove', (e) => tip.show(e, 'Tahun ' + ys[i], `Keluasan ${fHa(tot[i], 2)} ha${i ? ' · pertambahan ' + sgn(inc[i]) + ' ha' : ''}\n${det}`));
     r.addEventListener('pointerleave', () => tip.hide());
   });
-  el.setAttribute('aria-label', 'Keluasan industri semasa mengikut tahun data: ' + ys.map((y, i) => y + ' ' + fHa(vals[i], 1) + ' ha').join(', '));
+  el.setAttribute('aria-label', (pm ? 'Pertambahan keluasan industri: ' + ys.slice(1).map((y, i) => y + ' ' + sgn(inc[i + 1]) + ' ha').join(', ') : 'Keluasan industri: ' + ys.map((y, i) => y + ' ' + fHa(tot[i], 1) + ' ha').join(', ')));
 }
 
 /* ---------- PETA ---------- */
