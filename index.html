@@ -50,7 +50,7 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .thm{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
 .thm svg{width:18px;height:18px}
 /* KPI */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .k{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--panel)) 0%,var(--panel) 70%)}
 .k .l{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut)}
 .k .l i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
@@ -59,7 +59,7 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .k .s{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k .s b{color:var(--ink);font-weight:600}
 /* panel */
-.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
+.main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
 .p{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);min-height:0;overflow:hidden}
 .p h2{margin:0;font-size:15px;font-weight:600}
 .ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
@@ -279,8 +279,9 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mut);font-size:13px;background:var(--track)}
 /* skrin rendah (cth. 1366×768, 1280×720): padatkan supaya semuanya muat tanpa skrol */
 @media (min-width:1201px) and (max-height:820px){.hdr{padding:6px 16px}.hdz{margin:-6px 8px}.logo{height:40px}.logo img{height:34px}.brand h1{font-size:17px}.app{gap:8px;padding:8px 16px}.main{gap:8px}.kpis{gap:8px}.k{padding:7px 12px;border-radius:12px}.k .n{font-size:1.3rem}.p{padding:9px 14px;gap:6px;border-radius:14px}.p h2{font-size:14px}.ftr{padding:5px 16px}.lyr{padding:7px 10px;gap:3px;font-size:12px}.lyr .hint{font-size:10.5px}.gr{padding:4px 8px;row-gap:3px}.gr .ds{display:none}.sh{padding-top:4px}.li{padding:4px 8px}.seg{height:28px}.seg button{padding:0 9px;font-size:12px}.tsum{gap:2px 12px;font-size:11.5px}.gr .tr{height:6px}.ki{width:34px;height:34px;border-radius:9px}.ki svg{width:18px;height:18px}.k{gap:10px}.dn{height:clamp(80px,11.5vh,200px);gap:12px}.dleg{gap:5px}.dl,.dl.dc{grid-template-columns:10px minmax(0,1fr) auto;align-items:center}.dl i{grid-row:auto;margin:0}.dl .lf{display:none}.dl .ls{display:inline}.dl b{font-size:12px}.dl.tot{padding-top:4px}.dnp .ph .note,.gtp .ph .note{display:none}.gr{padding:3px 8px;row-gap:2px}.gr .nm{font-size:12.5px}}
+@media (min-width:1201px){.p .ph h2{white-space:nowrap;min-width:0}.p .ph h2>span:not(.pi){overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.p.map{grid-row:auto;grid-column:1/-1;min-height:62vh}.p.list{grid-column:1;grid-row:2}.p.gtp{grid-column:2;grid-row:2}.p.dnp{grid-column:1;grid-row:3}.p.trend{grid-column:2;grid-row:3}.dn{min-height:170px}.dn .fig{min-height:0}.fig{min-height:220px}body{height:auto;min-height:100vh}.list .rows{max-height:560px}}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k.big{grid-column:1/-1}.main{grid-template-columns:minmax(0,1fr)}.p.list,.p.dnp,.p.gtp,.p.trend{grid-column:1;grid-row:auto}.hctl{width:100%}}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.main{grid-template-columns:minmax(0,1fr)}.p.list,.p.dnp,.p.gtp,.p.trend{grid-column:1;grid-row:auto}.hctl{width:100%}}
 /* ===== Tema neon ===== */
 .hdr{background:linear-gradient(90deg,#070d2a,#101a4d 50%,#070d2a);border-top:0;border-bottom:1px solid rgba(124,140,255,.45);box-shadow:0 0 26px -6px rgba(99,102,241,.6);position:relative;z-index:1000}
 .brand h1{font-weight:800;letter-spacing:.1px}
@@ -448,7 +449,6 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
         <span class="note">Keluasan (ha) setiap tahun</span>
       </div>
       <div class="fig" id="trend" role="img" aria-label="Graf trend keluasan industri semasa 2021 hingga 2026"></div>
-      <div class="tsum" id="tsum"></div>
     </section>
   </main>
 </div>
@@ -509,7 +509,6 @@ function kpis() {
     {ic: 'sem', l: 'Industri semasa', n: fHa(hi) + '<small>ha</small>', s: '<b>' + fN(iS.length) + '</b> poligon · ' + fN(li) + ' lot NDCDB', c: 'var(--semasa)'},
     {ic: 'pot', l: 'Kawasan potensi industri', n: fHa(hb) + '<small>ha</small>', s: '<b>' + fN(bS.length) + '</b> poligon · ' + fN(lb) + ' lot NDCDB', c: '#f59e0b'},
     {ic: 'mk', l: 'Mukim potensi terbesar', n: esc(topMk ? mkName(topMk[0]) : '–'), s: topMk ? fHa(topMk[1]) + ' ha potensi' : '', c: '#14b8a6'},
-    {ic: 'bz', l: 'Beza (potensi − semasa)', n: (hb - hi >= 0 ? '+' : '−') + fHa(Math.abs(hb - hi)) + '<small>ha</small>', s: 'Potensi <b>' + (hi ? (hb / hi).toFixed(1) + '×' : '–') + '</b> keluasan semasa', c: '#ec4899'},
   ];
   $('kpis').innerHTML = cards.map((k) => `<div class="k${k.ic === 'jum' ? ' big' : ''}" style="--c:${k.c}"><span class="ki" aria-hidden="true">${KI[k.ic]}</span><span class="kt"><span class="l">${k.l}</span><span class="n">${k.n}</span><span class="s">${k.s}</span></span></div>`).join('');
   const where = st.mk ? 'Mukim ' + mkName(st.mk) : LBL[st.sel];
@@ -619,7 +618,6 @@ function trend() {
   const ys = TRD.y, tot = TRD.v.map((r) => gi.reduce((a, j) => a + r[j], 0));
   const inc = tot.map((v, i) => (i ? v - tot[i - 1] : null));
   const sgn = (v) => (Math.abs(v) < .05 ? '' : v > 0 ? '+' : '−') + fHa(Math.abs(v), 1);
-  $('tsum').innerHTML = `<span>${ys[0]}: <b>${fHa(tot[0], 1)} ha</b> → ${ys[ys.length - 1]}: <b>${fHa(tot[tot.length - 1], 1)} ha</b></span>`;
   if (!W || !H) return;
   // paksi tidak bermula dari 0 supaya trend jelas: asas dibundarkan ke bawah (cth. 2,400 ha bagi jumlah negeri)
   const lo = Math.min(...tot), hi = Math.max(...tot), rg = Math.max(hi - lo, hi * .02, 1);
