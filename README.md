@@ -41,7 +41,7 @@ Peta asas Esri World Imagery memerlukan sambungan internet. Data dan analisis la
 
 Lapisan MapInfo (Cassini, GDM2000) ditukar ke WGS84:
 
-- Industri Guna Tanah (industri semasa) dan Zoning Industri Overall Baru (kawasan potensi)
+- Industri Guna Tanah (industri semasa) dan Zoning Industri Overall Baru (kawasan potensi). Keluasan industri semasa diselaraskan dengan jadual Excel *Keluasan Industri Bagi Setiap PBT* mengikut PBT dan jenis industri (jumlah 2,768.32 ha); poligon tidak diubah.
 - Lot NDCDB PLANMalaysia Melaka (Jan–Jun 2021, PTG). Hanya lot dalam 150 m dari kawasan industri dimasukkan. Maklumat pemilik tidak dimasukkan.
 - Sempadan Mukim (warta 17/10/2024). Sempadan daerah dilebur daripada sempadan mukim.
 - 4.1.1 Talian Rentis TNB, PMU dan PPU
