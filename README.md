@@ -11,7 +11,7 @@ Peta asas Esri World Imagery memerlukan sambungan internet. Data dan analisis la
 
 ## Kandungan dashboard
 
-- **KPI:** jumlah tanah industri, industri semasa, kawasan potensi, mukim potensi terbesar, dan beza potensi berbanding semasa.
+- **KPI:** jumlah tanah industri, industri semasa, kawasan potensi dan mukim potensi terbesar.
 - **Tapisan:** Daerah · Mukim · PBT.
 - **Peta:** industri semasa, kawasan potensi, Lot NDCDB (zum 15+), sempadan daerah dan mukim, serta rentis talian TNB, PMU dan PPU (dimatikan secara lalai). Petunjuk lapisan boleh dikecilkan.
 - **Klik warna Semasa / Potensi** dalam panel *Pecahan keluasan mengikut mukim* atau *Industri Semasa vs Potensi* untuk menapis peta dan analisis kepada satu kategori.
