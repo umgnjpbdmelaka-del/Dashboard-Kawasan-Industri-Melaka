@@ -59,12 +59,12 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .k .s{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k .s b{color:var(--ink);font-weight:600}
 /* panel */
-.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
 .p{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);min-height:0;overflow:hidden}
 .p h2{margin:0;font-size:15px;font-weight:600}
 .ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
 .note{font-size:12px;color:var(--mut);margin:0}
-.p.map{grid-column:1;grid-row:1/3;padding:0;overflow:hidden;position:relative}
+.p.map{grid-column:1;grid-row:1/4;padding:0;overflow:hidden;position:relative}
 .p.map .ph{position:absolute;z-index:500;top:10px;left:10px;right:10px;pointer-events:none;align-items:flex-start}
 .p.map .ph>*{pointer-events:auto}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;box-shadow:var(--shadow);font-size:13px}
@@ -175,8 +175,8 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .split .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
 .split .lab{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 .split .lab b{color:var(--ink);font-weight:600}
-.p.dnp{grid-column:2;grid-row:1}.p.list{grid-column:2;grid-row:2}
-.p.gtp{grid-column:3;grid-row:1}.p.trend{grid-column:3;grid-row:2}
+.p.list{grid-column:2;grid-row:1/3}.p.dnp{grid-column:2;grid-row:3}
+.p.gtp{grid-column:3;grid-row:1}.p.trend{grid-column:3;grid-row:2/4}
 .dn{flex:none;height:clamp(96px,15vh,200px);display:flex;align-items:center;gap:16px}
 .dn .fig{flex:none;min-height:0}
 .dleg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -283,7 +283,7 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .load{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mut);font-size:13px;background:var(--track)}
 /* skrin rendah (cth. 1366×768, 1280×720): padatkan supaya semuanya muat tanpa skrol */
 @media (min-width:1201px) and (max-height:820px){.hdr{padding:6px 16px}.hdz{margin:-6px 8px}.logo{height:40px}.logo img{height:34px}.brand h1{font-size:17px}.app{gap:8px;padding:8px 16px}.main{gap:8px}.kpis{gap:8px}.k{padding:7px 12px;border-radius:12px}.k .n{font-size:1.3rem}.p{padding:9px 14px;gap:6px;border-radius:14px}.p h2{font-size:14px}.ftr{padding:5px 16px}.lyr{padding:7px 10px;gap:3px;font-size:12px}.lyr .hint{font-size:10.5px}.gr{padding:4px 8px;row-gap:3px}.gr .ds{display:none}.sh{padding-top:4px}.li{padding:4px 8px}.seg{height:28px}.seg button{padding:0 9px;font-size:12px}.tsum{gap:2px 12px;font-size:11.5px}.gr .tr{height:6px}.ki{width:34px;height:34px;border-radius:9px}.ki svg{width:18px;height:18px}.k{gap:10px}.dn{height:clamp(80px,11.5vh,200px);gap:12px}.dleg{gap:5px}.dl,.dl.dc{grid-template-columns:10px minmax(0,1fr) auto;align-items:center}.dl i{grid-row:auto;margin:0}.dl .lf{display:none}.dl .ls{display:inline}.dl b{font-size:12px}.dl.tot{padding-top:4px}.dnp .ph .note,.gtp .ph .note{display:none}.gr{padding:3px 8px;row-gap:2px}.gr .nm{font-size:12.5px}}
-@media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.p.map{grid-row:auto;grid-column:1/-1;min-height:62vh}.p.dnp{grid-column:1;grid-row:2}.p.gtp{grid-column:2;grid-row:2}.p.list{grid-column:1;grid-row:3}.p.trend{grid-column:2;grid-row:3}.dn{min-height:170px}.dn .fig{min-height:0}.fig{min-height:220px}body{height:auto;min-height:100vh}.list .rows{max-height:560px}}
+@media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.p.map{grid-row:auto;grid-column:1/-1;min-height:62vh}.p.list{grid-column:1;grid-row:2}.p.gtp{grid-column:2;grid-row:2}.p.dnp{grid-column:1;grid-row:3}.p.trend{grid-column:2;grid-row:3}.dn{min-height:170px}.dn .fig{min-height:0}.fig{min-height:220px}body{height:auto;min-height:100vh}.list .rows{max-height:560px}}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k.big{grid-column:1/-1}.main{grid-template-columns:minmax(0,1fr)}.p.list,.p.dnp,.p.gtp,.p.trend{grid-column:1;grid-row:auto}.hctl{width:100%}}
 /* ===== Tema neon ===== */
 .hdr{background:linear-gradient(90deg,#070d2a,#101a4d 50%,#070d2a);border-top:0;border-bottom:1px solid rgba(124,140,255,.45);box-shadow:0 0 26px -6px rgba(99,102,241,.6);position:relative;z-index:1000}
@@ -355,7 +355,6 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
     <div class="logo"><img src="jata_melaka.png" alt="Jata Negeri Melaka"></div>
     <div>
       <h1>Dashboard Kawasan Industri <em id="h-kawasan">Negeri Melaka</em></h1>
-      <p id="lede">Industri semasa berbanding kawasan potensi industri</p>
     </div>
   </div>
   <div class="hdz" aria-hidden="true"><svg class="hdeco" aria-hidden="true" viewBox="0 0 600 70" preserveAspectRatio="none">
@@ -433,15 +432,15 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
         <button type="button" class="bcsv" id="buf-csv" disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Muat turun infrastruktur (CSV)</button>
       </div>
     </section>
-    <section class="p dnp">
-      <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>Industri Semasa vs Potensi</h2><span class="note">Peratus daripada jumlah keluasan</span></div>
-      <div class="dn" id="dnbox"><div class="fig" id="donut" role="img" aria-label="Carta donut keluasan industri semasa berbanding kawasan potensi"></div><div class="dleg" id="dleg"></div></div>
-    </section>
     <section class="p list">
       <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 10h12M4 15h9M4 20h5"/></svg></span>Pecahan keluasan mengikut mukim</h2><span class="note">Klik untuk zum ke mukim</span></div>
       <div class="lh"><span>Mukim</span><button type="button" class="cf" data-cat="I" aria-pressed="false" title="Papar industri semasa sahaja"><i style="background:var(--semasa)"></i>Semasa (ha)</button><button type="button" class="cf" data-cat="B" aria-pressed="false" title="Papar kawasan potensi sahaja"><i style="background:var(--pot-cadangan)"></i>Potensi (ha)</button></div>
       <div class="rows" id="list"></div>
       <div class="lh tot" id="ltot"></div>
+    </section>
+    <section class="p dnp">
+      <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>Industri Semasa vs Potensi</h2><span class="note">Peratus daripada jumlah keluasan</span></div>
+      <div class="dn" id="dnbox"><div class="fig" id="donut" role="img" aria-label="Carta donut keluasan industri semasa berbanding kawasan potensi"></div><div class="dleg" id="dleg"></div></div>
     </section>
     <section class="p gtp">
       <div class="ph"><h2><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h7"/></svg></span>Jenis Industri</h2><span class="note">Klik untuk serlah di peta</span></div>
@@ -522,7 +521,6 @@ function kpis() {
   ];
   $('kpis').innerHTML = cards.map((k) => `<div class="k${k.ic === 'jum' ? ' big' : ''}" style="--c:${k.c}"><span class="ki" aria-hidden="true">${KI[k.ic]}</span><span class="kt"><span class="l">${k.l}</span><span class="n">${k.n}</span><span class="s">${k.s}</span></span></div>`).join('');
   const where = st.mk ? 'Mukim ' + mkName(st.mk) : LBL[st.sel];
-  $('lede').innerHTML = `${esc(where)} · semasa <b>${fHa(hi, 0)} ha</b>, potensi <b>${fHa(hb, 0)} ha</b> (${hi ? (hb / hi).toFixed(1) : '–'}× semasa)`;
 }
 
 function tipFor(host) {
