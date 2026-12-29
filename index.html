@@ -227,8 +227,7 @@ body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100
 .tleg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--mut)}
 .tleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .tleg i{width:9px;height:9px;border-radius:2px}
-.tleg:empty,.tnote:empty{display:none}
-.tnote{font-size:11px;color:var(--mut)}
+.tleg:empty{display:none}
 #trend .tip{white-space:pre-line}
 .tsum .up{color:#22c55e}.tsum .dn2{color:#f43f5e}
 svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
@@ -459,7 +458,6 @@ svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
       <div class="fig" id="trend" role="img" aria-label="Graf trend keluasan industri semasa 2021 hingga 2026"></div>
       <div class="tleg" id="tleg"></div>
       <div class="tsum" id="tsum"></div>
-      <div class="tnote" id="tnote"></div>
     </section>
   </main>
 </div>
@@ -636,7 +634,6 @@ function trend() {
   const dAll = tot[tot.length - 1] - tot[0];
   $('tsum').innerHTML = `<span>${ys[0]}: <b>${fHa(tot[0], 1)} ha</b> → ${ys[ys.length - 1]}: <b>${fHa(tot[tot.length - 1], 1)} ha</b></span><span>Pertambahan: <b class="${dAll >= 0 ? 'up' : 'dn2'}">${sgn(dAll)} ha</b> (${fPct(tot[0] ? dAll / tot[0] * 100 : 0)})</span><span>${ii[0] >= .05 ? `Terbesar: <b>${ys[ii[1]]}</b> (${sgn(ii[0])} ha)` : 'Tiada pertambahan tahunan'}</span>`;
   $('tleg').innerHTML = pm ? '' : gs.map((g) => `<span><i style="background:${TCOL[g]}"></i>${esc(g)}</span>`).join('');
-  $('tnote').textContent = 'Sumber: jadual Excel keluasan industri 2021–2026, peringkat Negeri Melaka' + (st.lvl !== 'negeri' || st.mk ? ' (tidak mengikut tapisan kawasan)' : '') + (st.g2 && gs.length === 1 ? ' · ' + st.g2 : '') + '.';
   if (!W || !H) return;
   const L = 8, R = 8, T = 22, Bm = 24, ch = H - T - Bm;
   let h = '';
